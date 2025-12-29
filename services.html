@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Services | VOGUE HAIR SALOON</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #000;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: bold; letter-spacing: 5px; color: #d4af37; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 13px; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover, .active { color: #d4af37; }
+
+        .services-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), url('services.avif');
+            background-size: cover;
+            background-position: center;
+            display: flex; justify-content: center; align-items: center; text-align: center; color: #fff;
+        }
+        .services-hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; letter-spacing: 8px; }
+
+        /* --- PRICE MENU --- */
+        .menu-section { padding: 100px 10%; background: #fff; }
+        .menu-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .subtitle { color: #d4af37; font-size: 12px; letter-spacing: 5px; font-weight: bold; display: block; margin-bottom: 10px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 40px; color: #000; }
+        .service-category h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 25px; }
+
+        .price-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+        .service-dots { flex-grow: 1; border-bottom: 1px dotted #ccc; margin: 0 10px; }
+        .service-price { font-family: 'Playfair Display', serif; font-weight: bold; color: #d4af37; }
+        .service-desc { font-size: 0.85rem; color: #888; display: block; margin-bottom: 25px; list-style-type: none; }
+
+        /* --- FEATURED BOXES --- */
+        .featured-services { padding: 100px 10%; background: #000; color: #fff; }
+        .featured-grid { display: flex; gap: 40px; }
+        .feat-box { flex: 1; text-align: center; border: 1px solid #222; padding: 40px 20px; transition: 0.4s; }
+        .feat-box i { font-size: 2.5rem; color: #d4af37; margin-bottom: 20px; }
+
+        /* --- GOLDEN MEMBERSHIP BRIDGE --- */
+        .membership-section { padding: 80px 10%; background: #fdfaf3; text-align: center; border-top: 1px solid #f2e6d0; }
+        .membership-card { background: #fff; max-width: 800px; margin: 0 auto; padding: 50px; border: 2px solid #d4af37; }
+        .membership-card h3 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 15px; }
+        .btn-join { background: #000; color: #d4af37; padding: 15px 40px; text-decoration: none; font-weight: bold; letter-spacing: 2px; border: 1px solid #000; transition: 0.3s; display: inline-block; }
+        .btn-join:hover { background: transparent; color: #000; }
+
+        /* --- FOOTER (Matches About Page Perfectly) --- */
+        .main-footer { background: #000; color: #fff; padding: 80px 10% 20px; border-top: 3px solid #ffcc00; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-links ul { list-style: none; margin-top: 20px; } /* Removed dots here */
+        .footer-links a { color: #aaa; text-decoration: none; line-height: 2.5; transition: 0.3s; }
+        .footer-links a:hover { color: #d4af37; }
+        .social-icons { margin-top: 20px; display: flex; gap: 15px; }
+        .social-icons a { color: #fff; font-size: 20px; background: #222; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.3s; text-decoration: none; border: 1px solid #333; }
+        .social-icons a:hover { background: #d4af37; color: #000; border-color: #d4af37; }
+        .footer-bottom { text-align: center; margin-top: 50px; font-size: 11px; color: #666; border-top: 1px solid #222; padding-top: 20px; letter-spacing: 2px; }
+
+        @media (max-width: 900px) {
+            .menu-container, .featured-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">VOGUE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html" class="active">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <header class="services-hero">
+        <div class="hero-text">
+            <h1>PREMIUM SERVICES</h1>
+            <p>"Tailored excellence for your hair."</p>
+        </div>
+    </header>
+
+    <section class="menu-section">
+        <span class="subtitle">MENU & PRICING</span>
+        <h2>The Art of Styling</h2>
+        
+        <div class="menu-container">
+            <div class="menu-column">
+                <div class="service-category">
+                    <h3>Cutting & Styling</h3>
+                    <div class="price-item">
+                        <span class="service-name">Signature Haircut</span><span class="service-dots"></span><span class="service-price">Rs. 4,500</span>
+                    </div>
+                    <span class="service-desc">Includes consultation, wash, and luxury blow-out.</span>
+
+                    <div class="price-item">
+                        <span class="service-name">Blow Dry & Style</span><span class="service-dots"></span><span class="service-price">Rs. 2,800</span>
+                    </div>
+                    <span class="service-desc">Red carpet ready styling for any occasion.</span>
+
+                    <div class="price-item">
+                        <span class="service-name">Gentleman's Cut</span><span class="service-dots"></span><span class="service-price">Rs. 2,500</span>
+                    </div>
+                    <span class="service-desc">Precision cutting and hot towel finish.</span>
+                </div>
+            </div>
+
+            <div class="menu-column">
+                <div class="service-category">
+                    <h3>Color & Rituals</h3>
+                    <div class="price-item">
+                        <span class="service-name">Full Balayage</span><span class="service-dots"></span><span class="service-price">Rs. 15,000</span>
+                    </div>
+                    <span class="service-desc">Sun-kissed, hand-painted natural transitions.</span>
+
+                    <div class="price-item">
+                        <span class="service-name">Global Color</span><span class="service-dots"></span><span class="service-price">Rs. 8,500</span>
+                    </div>
+                    <span class="service-desc">Vibrant, long-lasting single tone application.</span>
+
+                    <div class="price-item">
+                        <span class="service-name">Keratin Treatment</span><span class="service-dots"></span><span class="service-price">Rs. 22,000</span>
+                    </div>
+                    <span class="service-desc">Ultimate frizz control and silky smoothing.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-services">
+        <div class="featured-grid">
+            <div class="feat-box">
+                <i class="fas fa-gem"></i>
+                <h4>Premium Products</h4>
+                <p>We use only the world's finest organic and luxury brands.</p>
+            </div>
+            <div class="feat-box">
+                <i class="fas fa-certificate"></i>
+                <h4>Master Stylists</h4>
+                <p>Our team is certified by top international academies.</p>
+            </div>
+            <div class="feat-box">
+                <i class="fas fa-coffee"></i>
+                <h4>VIP Lounge</h4>
+                <p>Enjoy premium refreshments during your consultation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership-section">
+        <div class="membership-card">
+            <span class="subtitle">EXCLUSIVE ACCESS</span>
+            <h3>Join The Vogue Elite</h3>
+            <p>Become a member today and enjoy 20% off all services, priority booking, and exclusive invitations to our style masterclasses.</p>
+           <a href="membership.html" class="btn-join">INQUIRE NOW</a>
+        </div>
+    </section>
+
+
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">VOGUE</div>
+                <p>Premium hair care and styling for those who value excellence.</p>
+            </div>
+            <div class="footer-links">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+    <a href="admin.html" style="font-size: 12px; opacity: 0.8; color: #d4af37; text-decoration: none; transition: 0.3s;">
+        <i class="fas fa-lock" style="margin-right: 5px;"></i> STAFF LOGIN
+    </a>
+</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>FOLLOW US</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Vogue Hair Saloon. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vogue Elite Membership | VOGUE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE THEME (Matches your style) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fff; line-height: 1.6; }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: #000; color: #fff;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: bold; letter-spacing: 5px; color: #d4af37; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 13px; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: #d4af37; }
+
+        /* --- MEMBERSHIP FORM AREA --- */
+        .membership-wrapper { padding: 80px 10%; background: #fff; text-align: center; }
+        .subtitle { color: #d4af37; font-size: 12px; letter-spacing: 5px; font-weight: bold; display: block; margin-bottom: 10px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 40px; color: #000; }
+
+        .membership-form { 
+            background: #fdfaf3; 
+            padding: 50px; 
+            border: 1px solid #d4af37; 
+            max-width: 600px; 
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 8px; letter-spacing: 2px; color: #000; }
+        .form-group input {
+            width: 100%; padding: 12px; border: 1px solid #ddd; background: #fff;
+            font-family: 'Montserrat', sans-serif; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: #d4af37; }
+
+        .btn-submit {
+            width: 100%; background: #000; color: #d4af37; padding: 18px; border: none;
+            font-weight: bold; letter-spacing: 3px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: #d4af37; color: #000; }
+
+        /* --- FOOTER (Matches your code) --- */
+        .main-footer { background: #000; color: #fff; padding: 80px 10% 20px; border-top: 3px solid #ffcc00; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-links ul { list-style: none; margin-top: 20px; }
+        .footer-links a { color: #aaa; text-decoration: none; line-height: 2.5; transition: 0.3s; }
+        .footer-links a:hover { color: #d4af37; }
+        .social-icons { margin-top: 20px; display: flex; gap: 15px; }
+        .social-icons a { color: #fff; font-size: 20px; background: #222; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; border: 1px solid #333; transition: 0.3s;}
+        .social-icons a:hover { background: #d4af37; color: #000; }
+        .footer-bottom { text-align: center; margin-top: 50px; font-size: 11px; color: #666; border-top: 1px solid #222; padding-top: 20px; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">VOGUE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="membership-wrapper">
+        <span class="subtitle">EXCLUSIVE ACCESS</span>
+        <h2>The Elite Membership</h2>
+        
+        <form class="membership-form" action="http://localhost:3000/submit-membership" method="POST">
+            <div class="form-group">
+                <label>FULL NAME</label>
+                <input type="text" name="m_name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label>PHONE NUMBER</label>
+                <input type="tel" name="m_phone" placeholder="e.g. +92 300 1234567" required>
+            </div>
+            <div class="form-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" name="m_email" placeholder="Enter your email" required>
+            </div>
+            <button type="submit" class="btn-submit">APPLY FOR ELITE ACCESS</button>
+        </form>
+    </section>
+
+    <section class="loyalty-section" style="padding: 60px 10%; background: #fff; text-align: center;">
+        <div style="width: 50px; height: 2px; background: #d4af37; margin: 0 auto 20px;"></div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 40px;">Loyalty Rewards</h3>
+        
+        <div class="loyalty-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <div class="reward-item" style="padding: 30px; border: 1px solid #f2e6d0; background: #fdfaf3;">
+                <i class="fas fa-scissors" style="color: #d4af37; font-size: 1.5rem; margin-bottom: 15px;"></i>
+                <h4 style="letter-spacing: 2px; margin-bottom: 10px; font-size: 0.9rem;">EARN POINTS</h4>
+                <p style="font-size: 0.85rem; color: #666;">Earn 10 points for every Rs. 1,000 spent on any service.</p>
+            </div>
+
+            <div class="reward-item" style="padding: 30px; border: 1px solid #f2e6d0; background: #fdfaf3;">
+                <i class="fas fa-gift" style="color: #d4af37; font-size: 1.5rem; margin-bottom: 15px;"></i>
+                <h4 style="letter-spacing: 2px; margin-bottom: 10px; font-size: 0.9rem;">REDEEM</h4>
+                <p style="font-size: 0.85rem; color: #666;">Use points to unlock complimentary hair treatments or products.</p>
+            </div>
+
+            <div class="reward-item" style="padding: 30px; border: 1px solid #f2e6d0; background: #fdfaf3;">
+                <i class="fas fa-birthday-cake" style="color: #d4af37; font-size: 1.5rem; margin-bottom: 15px;"></i>
+                <h4 style="letter-spacing: 2px; margin-bottom: 10px; font-size: 0.9rem;">BIRTHDAY GIFT</h4>
+                <p style="font-size: 0.85rem; color: #666;">Double points and a special surprise on your birthday month.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">VOGUE</div>
+                <p>Premium hair care and styling for those who value excellence.</p>
+            </div>
+            <div class="footer-links">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+    <a href="admin.html" style="font-size: 12px; opacity: 0.8; color: #d4af37; text-decoration: none; transition: 0.3s;">
+        <i class="fas fa-lock" style="margin-right: 5px;"></i> STAFF LOGIN
+    </a>
+</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>FOLLOW US</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Vogue Hair Saloon. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

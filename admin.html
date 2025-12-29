@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | VOGUE HAIR SALOON</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fff; line-height: 1.6; }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: #000; color: #fff;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: bold; letter-spacing: 5px; color: #d4af37; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 13px; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: #d4af37; }
+
+        /* --- ADMIN CONTENT --- */
+        .admin-section { padding: 80px 10%; min-height: 80vh; }
+        .subtitle { color: #d4af37; font-size: 12px; letter-spacing: 5px; font-weight: bold; display: block; margin-bottom: 10px; text-align: center;}
+        h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 40px; color: #000; text-align: center; }
+
+        /* --- SEARCH & ACTIONS --- */
+        .admin-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px; flex-wrap: wrap; }
+        .search-box { position: relative; flex: 1; min-width: 300px; }
+        .search-box i { position: absolute; left: 15px; top: 15px; color: #d4af37; }
+        .search-box input { width: 100%; padding: 12px 12px 12px 45px; border: 1px solid #d4af37; outline: none; font-family: 'Montserrat'; }
+        
+        .btn-group { display: flex; gap: 10px; }
+        .btn-export { background: #000; color: #d4af37; border: 1px solid #000; padding: 12px 25px; cursor: pointer; font-weight: bold; letter-spacing: 1px; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-export:hover { background: transparent; color: #000; }
+        .btn-logout { background: #bebebe; color: #000; border: 1px solid #bebebe; }
+        .btn-logout:hover { background: #000; color: #fff; border-color: #000; }
+
+        .table-container { margin-bottom: 80px; background: #fff; border: 1px solid #f2e6d0; padding: 20px; overflow-x: auto; }
+        .table-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #d4af37; padding-bottom: 10px; }
+        h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { background: #fdfaf3; color: #000; text-align: left; padding: 15px; font-size: 12px; letter-spacing: 1px; border-bottom: 2px solid #d4af37; }
+        td { padding: 15px; border-bottom: 1px solid #eee; font-size: 13px; color: #444; }
+        tr:hover { background: #fdfaf3; }
+
+        .btn-delete { color: #888; border: none; background: none; cursor: pointer; transition: 0.3s; }
+        .btn-delete:hover { color: #d4af37; }
+         /* Social Icons */
+        .social-icons { margin-top: 20px; display: flex; gap: 20px; }
+        .social-icons a {
+            color: #fff;
+            font-size: 20px;
+            background: #222;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-icons a:hover { background: #d4af37; color: #000; transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        .main-footer { background: #000; color: #fff; padding: 80px 10% 20px; border-top: 3px solid #ffcc00; margin-top: 100px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-links ul { list-style: none; margin-top: 20px; }
+        .footer-links a { color: #aaa; text-decoration: none; line-height: 2.5; transition: 0.3s; }
+        .footer-links a:hover { color: #d4af37; }
+        .footer-bottom { text-align: center; margin-top: 50px; font-size: 11px; color: #666; border-top: 1px solid #222; padding-top: 20px; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">VOGUE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="admin-section">
+        <span class="subtitle">MANAGEMENT</span>
+        <h2>Vogue Dashboard</h2>
+
+        <div class="admin-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by name, email or service..." onkeyup="searchTables()">
+            </div>
+            <div class="btn-group">
+                <button class="btn-export" onclick="exportToCSV()"><i class="fas fa-file-export"></i> EXPORT DATA</button>
+                <button class="btn-export btn-logout" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header-flex">
+                <h3>Reservations</h3>
+            </div>
+            <table id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>SERVICE</th>
+                        <th>DATE</th>
+                        <th>EMAIL</th>
+                        <th>MESSAGE</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header-flex">
+                <h3>Elite Members</h3>
+            </div>
+            <table id="membersTable">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>PHONE</th>
+                        <th>EMAIL</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="membersBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+
+   
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">VOGUE</div>
+                <p>Premium hair care and styling for those who value excellence.</p>
+            </div>
+            <div class="footer-links">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                   <li>
+    <a href="admin.html" style="font-size: 12px; opacity: 0.8; color: #d4af37; text-decoration: none; transition: 0.3s;">
+        <i class="fas fa-lock" style="margin-right: 5px;"></i> STAFF LOGIN
+    </a>
+</li>
+    </ul>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>FOLLOW US</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://pinterest.com" target="_blank"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Vogue Hair Saloon. Staff Portal.
+        </div>
+    </footer>
+
+    <script>
+        let allBookings = [];
+        let allMembers = [];
+        
+        // Retrieve password from session storage if it exists
+        let adminPass = sessionStorage.getItem('vogue_admin_token');
+
+        function startAdminSession() {
+            if (!adminPass) {
+                adminPass = prompt("Enter Admin Password:");
+                if (adminPass) {
+                    sessionStorage.setItem('vogue_admin_token', adminPass);
+                    loadData();
+                } else {
+                    window.location.href = "home.html";
+                }
+            } else {
+                loadData();
+            }
+        }
+
+        function logoutAdmin() {
+            if(confirm("Logout from dashboard?")) {
+                sessionStorage.removeItem('vogue_admin_token');
+                window.location.reload();
+            }
+        }
+
+        function loadData() {
+            const authHeader = { 'Authorization': adminPass };
+
+            fetch('http://localhost:3000/api/bookings', { headers: authHeader })
+                .then(res => {
+                    if (res.status === 401) {
+                        sessionStorage.removeItem('vogue_admin_token');
+                        throw new Error("Invalid Password");
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    allBookings = data;
+                    renderBookings(data);
+                })
+                .catch(err => {
+                    alert(err.message);
+                    window.location.reload();
+                });
+
+            fetch('http://localhost:3000/api/members', { headers: authHeader })
+                .then(res => res.json())
+                .then(data => {
+                    allMembers = data;
+                    renderMembers(data);
+                });
+        }
+
+        function renderBookings(data) {
+            const body = document.getElementById('bookingsBody');
+            body.innerHTML = data.map(b => `
+                <tr>
+                    <td>${b.fullName}</td>
+                    <td><strong>${b.service}</strong></td>
+                    <td>${b.date}</td>
+                    <td>${b.email}</td>
+                    <td style="font-style:italic; color:#888;">${b.message || '—'}</td>
+                    <td><button class="btn-delete" onclick="deleteItem('bookings', '${b._id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMembers(data) {
+            const body = document.getElementById('membersBody');
+            body.innerHTML = data.map(m => `
+                <tr>
+                    <td>${m.fullName}</td>
+                    <td>${m.phone}</td>
+                    <td>${m.email}</td>
+                    <td><button class="btn-delete" onclick="deleteItem('members', '${m._id}')"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+        }
+
+        function searchTables() {
+            const val = document.getElementById('searchInput').value.toLowerCase();
+            const filteredBookings = allBookings.filter(b => 
+                b.fullName.toLowerCase().includes(val) || 
+                b.email.toLowerCase().includes(val) || 
+                b.service.toLowerCase().includes(val)
+            );
+            const filteredMembers = allMembers.filter(m => 
+                m.fullName.toLowerCase().includes(val) || 
+                m.email.toLowerCase().includes(val)
+            );
+            renderBookings(filteredBookings);
+            renderMembers(filteredMembers);
+        }
+
+        function deleteItem(type, id) {
+            if(confirm('Delete this record forever?')) {
+                fetch(`http://localhost:3000/api/${type}/${id}`, { 
+                    method: 'DELETE',
+                    headers: { 'Authorization': adminPass }
+                })
+                .then(() => loadData());
+            }
+        }
+
+        function exportToCSV() {
+            let csv = "TYPE,NAME,DETAIL 1,DETAIL 2,EMAIL\n";
+            allBookings.forEach(b => { csv += `Booking,${b.fullName},${b.service},${b.date},${b.email}\n`; });
+            allMembers.forEach(m => { csv += `Member,${m.fullName},${m.phone},${m.email},-\n`; });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'Vogue_Report.csv');
+            a.click();
+        }
+
+        startAdminSession();
+    </script>
+</body>
+</html>

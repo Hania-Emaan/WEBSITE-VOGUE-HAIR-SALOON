@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | VOGUE HAIR SALOON</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: #000; color: #fff;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: bold; letter-spacing: 5px; color: #d4af37; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 13px; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover, .active { color: #d4af37; }
+
+        /* --- HERO SECTION --- */
+        .contact-hero {
+            height: 45vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.5)), url('contact.jpg');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff;
+        }
+        .contact-hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; letter-spacing: 8px; margin-bottom: 10px; }
+        .contact-hero p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: #d4af37; }
+
+        /* --- ADJACENT LAYOUT --- */
+        .contact-wrapper { padding: 100px 10%; display: flex; gap: 80px; background: #fff; }
+        .contact-left { flex: 1.5; }
+        .contact-right { flex: 1; padding-top: 50px; } /* Aligned with form start */
+
+        .subtitle { color: #d4af37; font-size: 12px; letter-spacing: 5px; font-weight: bold; display: block; margin-bottom: 10px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 30px; color: #000; }
+
+        /* --- RESTORED LUXURY FORM STYLING --- */
+        .contact-form { background: #fdfaf3; padding: 40px; border-radius: 2px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; color: #000; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; background: #fff;
+            font-family: 'Montserrat', sans-serif; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #d4af37; }
+
+        .btn-submit {
+            width: 100%; background: #000; color: #d4af37; padding: 15px; border: none;
+            font-weight: bold; letter-spacing: 2px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: #d4af37; color: #000; }
+
+        /* --- INFO BOX STYLING --- */
+        .info-box { margin-bottom: 40px; }
+        .info-box h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; color: #d4af37; }
+        .info-box p { color: #555; font-size: 0.95rem; line-height: 1.8; }
+        .info-box i { margin-right: 12px; color: #d4af37; }
+
+        /* --- VIBRANT FOOTER --- */
+        .main-footer { background: #000; color: #fff; padding: 80px 10% 20px; border-top: 3px solid #ffcc00; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-links ul { list-style: none; margin-top: 20px; }
+        .footer-links a { color: #aaa; text-decoration: none; line-height: 2.5; transition: 0.3s; }
+        .footer-links a:hover { color: #d4af37; }
+        .social-icons { margin-top: 20px; display: flex; gap: 15px; }
+        .social-icons a { color: #fff; font-size: 20px; background: #222; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; border: 1px solid #333; transition: 0.3s;}
+        .social-icons a:hover { background: #d4af37; color: #000; }
+        .footer-bottom { text-align: center; margin-top: 50px; font-size: 11px; color: #666; border-top: 1px solid #222; padding-top: 20px; }
+
+        @media (max-width: 900px) {
+            .contact-wrapper { flex-direction: column; padding: 50px 8%; }
+            .contact-right { padding-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">VOGUE</div>
+        <ul class="nav-links">
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <header class="contact-hero">
+        <h1>GET IN TOUCH</h1>
+        <p>"Your journey to elegance begins here."</p>
+    </header>
+
+    <section class="contact-wrapper">
+        <div class="contact-left">
+            <span class="subtitle">RESERVATIONS</span>
+            <h2>Book Your Visit</h2>
+            <form class="contact-form" action="http://localhost:3000/submit-booking" method="POST">
+    <div class="form-group">
+        <label>FULL NAME</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+    </div>
+    <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+    </div>
+    <div class="form-group">
+        <label>SELECT SERVICE</label>
+        <select name="service">
+            <option>Signature Haircut</option>
+            <option>Luxury Coloring</option>
+            <option>Keratin Treatment</option>
+            <option>Blow Dry & Style</option>
+            <option>Full Balayage</option>
+            <option>Global Color</option>
+            <option>Gentleman's Cut</option>
+            <option>Scalp Detox Ritual</option>
+            <option>Deep Repair Mask</option>
+            <option>Kids' Designer Cut</option>
+            <option>Red Carpet Blow-dry</option>
+            <option>Bridal Hair Styling</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>PREFERRED DATE</label>
+        <input type="date" name="date" required>
+    </div>
+    
+    <div class="form-group">
+        <label>MESSAGE</label>
+        <textarea name="message" rows="5" placeholder="Special requests or questions..."></textarea>
+    </div>
+    <button type="submit" class="btn-submit">CONFIRM BOOKING</button>
+</form>
+        </div>
+
+        <div class="contact-right">
+            <div class="info-box">
+                <h4>THE STUDIO</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Phase 6 DHA<br>Lahore, Pakistan</p>
+            </div>
+            <div class="info-box">
+                <h4>CONTACT DETAILS</h4>
+                <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fas fa-envelope"></i> booking@vogue.pk</p>
+            </div>
+            <div class="info-box">
+                <h4>OPENING HOURS</h4>
+                <p>Monday - Saturday: 11am - 9pm</p>
+                <p>Sunday: 12pm - 7pm</p>
+            </div>
+            <div class="info-box">
+                <h4>FOLLOW US</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="logo">VOGUE</div>
+                <p>Premium hair care and styling for those who value excellence.</p>
+            </div>
+            <div class="footer-links">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+    <a href="admin.html" style="font-size: 12px; opacity: 0.8; color: #d4af37; text-decoration: none; transition: 0.3s;">
+        <i class="fas fa-lock" style="margin-right: 5px;"></i> STAFF LOGIN
+    </a>
+</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>FOLLOW US</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Vogue Hair Saloon. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
